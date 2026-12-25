@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang web đầu tiên của tôi</title>
+    <style>
+        /* 1. Đổi màu nền và phông chữ cho toàn bộ trang */
+        body {
+            background-color: #f0f4f8; /* Màu nền xanh xám nhạt */
+            font-family: Arial, sans-serif; /* Phông chữ hiện đại, dễ đọc */
+            color: #333333; /* Màu chữ xám đậm */
+            text-align: center; /* Căn giữa toàn bộ nội dung */
+            padding-top: 50px; /* Tạo khoảng trống phía trên */
+        }
+
+        /* 2. Tạo khung trắng (thẻ) bao quanh nội dung cho gọn đẹp */
+        .khung-noi-dung {
+            background-color: #ffffff;
+            max-width: 500px; /* Chiều rộng tối đa */
+            margin: 0 auto; /* Căn giữa khung ra giữa màn hình */
+            padding: 30px; /* Khoảng cách từ viền khung đến chữ */
+            border-radius: 12px; /* Bo tròn 4 góc */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ */
+        }
+
+        /* 3. Chỉnh lại danh sách cho gọn khi căn giữa */
+        ul {
+            list-style-position: inside; /* Đưa dấu chấm vào sát chữ */
+            padding: 0;
+        }
+
+        /* 4. Làm đẹp nút bấm */
+        button {
+            background-color: #007bff; /* Màu nền xanh dương */
+            color: white; /* Chữ màu trắng */
+            border: none; /* Bỏ viền mặc định xấu */
+            padding: 12px 24px; /* Làm nút to, dễ bấm hơn */
+            font-size: 16px;
+            border-radius: 8px; /* Bo tròn góc nút */
+            cursor: pointer; /* Đổi chuột thành hình bàn tay khi rê vào */
+            margin-top: 15px;
+        }
+
+        /* 5. Hiệu ứng khi rê chuột vào nút */
+        button:hover {
+            background-color: #0056b3; /* Đổi sang xanh đậm hơn */
+        }
+    </style>
+</head>
+<body>
+    <div class="khung-noi-dung">
+        <h1>Xin chào thế giới!</h1>
+        <p>Đây là trang web đầu tiên do chính tôi tự viết bằng HTML và CSS.</p>
+        
+        <h2>Sở thích của tôi:</h2>
+        <ul>
+            <li>Học làm web</li>
+            <li>Uống cà phê</li>
+            <li>Nghe nhạc</li>
+        </ul>
+
+        <button onclick="alert('Chúc mừng bạn đã trang trí thành công!')">
+            Bấm vào đây thử xem
+        </button>
+    </div>
+</body>
+</html>
