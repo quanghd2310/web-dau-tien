@@ -2,66 +2,204 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Trang web đầu tiên của tôi</title>
+    <!-- Dòng này giúp web hiển thị đẹp, vừa vặn trên màn hình điện thoại -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ của tôi</title>
     <style>
-        /* 1. Đổi màu nền và phông chữ cho toàn bộ trang */
+        /* Khai báo bảng màu để dễ đổi giữa Sáng và Tối */
+        :root {
+            --bg-color: #eef2f7;
+            --card-bg: #ffffff;
+            --text-color: #222222;
+            --sub-text: #666666;
+            --btn-bg: #007bff;
+            --btn-hover: #0056b3;
+        }
+
+        /* Bảng màu khi bật Chế độ Tối */
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #f1f1f1;
+            --sub-text: #aaaaaa;
+            --btn-bg: #3b82f6;
+            --btn-hover: #2563eb;
+        }
+
         body {
-            background-color: #f0f4f8; /* Màu nền xanh xám nhạt */
-            font-family: Arial, sans-serif; /* Phông chữ hiện đại, dễ đọc */
-            color: #333333; /* Màu chữ xám đậm */
-            text-align: center; /* Căn giữa toàn bộ nội dung */
-            padding-top: 50px; /* Tạo khoảng trống phía trên */
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s, color 0.3s;
         }
 
-        /* 2. Tạo khung trắng (thẻ) bao quanh nội dung cho gọn đẹp */
-        .khung-noi-dung {
-            background-color: #ffffff;
-            max-width: 500px; /* Chiều rộng tối đa */
-            margin: 0 auto; /* Căn giữa khung ra giữa màn hình */
-            padding: 30px; /* Khoảng cách từ viền khung đến chữ */
-            border-radius: 12px; /* Bo tròn 4 góc */
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ */
+        .card {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 400px;
+            padding: 30px 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            text-align: center;
+            position: relative;
+            transition: background-color 0.3s;
         }
 
-        /* 3. Chỉnh lại danh sách cho gọn khi căn giữa */
-        ul {
-            list-style-position: inside; /* Đưa dấu chấm vào sát chữ */
-            padding: 0;
+        /* Nút chuyển Sáng/Tối ở góc trên phải */
+        .theme-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            border: 1px solid var(--sub-text);
+            color: var(--text-color);
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 13px;
+            cursor: pointer;
         }
 
-        /* 4. Làm đẹp nút bấm */
-        button {
-            background-color: #007bff; /* Màu nền xanh dương */
-            color: white; /* Chữ màu trắng */
-            border: none; /* Bỏ viền mặc định xấu */
-            padding: 12px 24px; /* Làm nút to, dễ bấm hơn */
-            font-size: 16px;
-            border-radius: 8px; /* Bo tròn góc nút */
-            cursor: pointer; /* Đổi chuột thành hình bàn tay khi rê vào */
-            margin-top: 15px;
+        /* Ảnh đại diện hình tròn */
+        .avatar {
+            width: 90px;
+            height: 90px;
+            margin: 10px auto 15px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007bff, #00d4ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            color: white;
         }
 
-        /* 5. Hiệu ứng khi rê chuột vào nút */
-        button:hover {
-            background-color: #0056b3; /* Đổi sang xanh đậm hơn */
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .greeting {
+            color: var(--btn-bg);
+            font-weight: bold;
+            margin: 8px 0 4px;
+            font-size: 15px;
+        }
+
+        .clock {
+            color: var(--sub-text);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        /* Các nút đường link */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .link-btn {
+            display: block;
+            text-decoration: none;
+            background-color: var(--btn-bg);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.15s, background-color 0.2s;
+        }
+
+        .link-btn:hover {
+            background-color: var(--btn-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Nút thả tim */
+        .like-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: transform 0.1s;
+        }
+
+        .like-btn:active {
+            transform: scale(0.92);
         }
     </style>
 </head>
 <body>
-    <div class="khung-noi-dung">
-        <h1>Xin chào thế giới!</h1>
-        <p>Đây là trang web đầu tiên do chính tôi tự viết bằng HTML và CSS.</p>
-        
-        <h2>Sở thích của tôi:</h2>
-        <ul>
-            <li>Học làm web</li>
-            <li>Uống cà phê</li>
-            <li>Nghe nhạc</li>
-        </ul>
+    <div class="card">
+        <button class="theme-btn" id="themeBtn" onclick="doiCheDo()">🌙 Tối</button>
 
-        <button onclick="alert('Chúc mừng bạn đã trang trí thành công!')">
-            Bấm vào đây thử xem
+        <div class="avatar">👨‍💻</div>
+        <h1>Tên của bạn</h1>
+        <div class="greeting" id="loiChao">Xin chào!</div>
+        <div class="clock" id="dongHo">--:--:--</div>
+
+        <p style="color: var(--sub-text); font-size: 14px;">
+            Người mới tập làm web — đây là phiên bản nâng cấp đầu tiên của tôi.
+        </p>
+
+        <div class="links">
+            <a class="link-btn" href="https://facebook.com" target="_blank">Facebook của tôi</a>
+            <a class="link-btn" href="https://youtube.com" target="_blank">Kênh YouTube</a>
+            <a class="link-btn" href="mailto:emailcuaban@gmail.com">Gửi Email liên hệ</a>
+        </div>
+
+        <button class="like-btn" onclick="thaTim()">
+            ❤️ Thả tim (<span id="soTim">0</span>)
         </button>
     </div>
+
+    <!-- PHẦN JAVASCRIPT TẠO TƯƠNG TÁC -->
+    <script>
+        // 1. Chuyển đổi chế độ Sáng / Tối
+        function doiCheDo() {
+            document.body.classList.toggle("dark-mode");
+            const btn = document.getElementById("themeBtn");
+            if (document.body.classList.contains("dark-mode")) {
+                btn.innerText = "☀️ Sáng";
+            } else {
+                btn.innerText = "🌙 Tối";
+            }
+        }
+
+        // 2. Đếm số lượt thả tim
+        let demTim = 0;
+        function thaTim() {
+            demTim = demTim + 1;
+            document.getElementById("soTim").innerText = demTim;
+        }
+
+        // 3. Tự động cập nhật đồng hồ và lời chào theo giờ hiện tại
+        function capNhatThoiGian() {
+            const bayGio = new Date();
+            const gio = bayGio.getHours();
+
+            let loiChao = "Chào buổi tối!";
+            if (gio >= 5 && gio < 12) loiChao = "Chào buổi sáng tốt lành!";
+            else if (gio >= 12 && gio < 18) loiChao = "Chào buổi chiều năng động!";
+
+            document.getElementById("loiChao").innerText = loiChao;
+            document.getElementById("dongHo").innerText = bayGio.toLocaleTimeString("vi-VN");
+        }
+
+        // Chạy ngay khi mở web và lặp lại mỗi 1 giây (1000 mili-giây)
+        capNhatThoiGian();
+        setInterval(capNhatThoiGian, 1000);
+    </script>
 </body>
 </html>
